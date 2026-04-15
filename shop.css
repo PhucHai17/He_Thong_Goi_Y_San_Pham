@@ -1,0 +1,24 @@
+﻿.filter-list {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 30px 0;
+}
+.filter-list a {
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 1px solid #dcdcdc;
+  color: #333;
+}
+.filter-list a.active,
+.filter-list a:hover {
+  background-color: #70a35e;
+  color: #fff;
+  border-color: transparent;
+}
+.featured-products {
+  padding-bottom: 50px;
+}
+.products-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
