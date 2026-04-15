@@ -102,11 +102,19 @@
     return Array.from(productCards).map((card) => {
       const title = card.querySelector("h3")?.textContent.trim() || "";
       const review = productReviewData[title] || { score: 4.0, count: 0 };
+      const priceText =
+        card.querySelector(".current-price")?.textContent.trim() || "";
+      // Convert VND price back to number for calculations
+      const priceNumber = parseInt(priceText.replace(/[^\d]/g, "")) || 0;
       return {
         title,
-        category: card.dataset.category || "",
+        category:
+          card.dataset.category ||
+          card.querySelector(".cat-label")?.textContent.trim() ||
+          "",
         description: card.querySelector(".weight")?.textContent.trim() || "",
-        price: card.querySelector(".current-price")?.textContent.trim() || "",
+        price: priceText,
+        priceNumber,
         reviewScore: review.score,
         reviewCount: review.count,
       };
@@ -259,6 +267,8 @@
   }
 
   function initChat() {
+    injectChatWidget();
+
     const aiToggle = document.querySelector(".ai-chat-toggle");
     const aiClose = document.querySelector(".ai-chat-close");
     aiMessages = document.querySelector(".ai-chat-messages");
@@ -307,6 +317,31 @@
     conversationContext.forEach((entry) => {
       addAIMessage(entry.text, entry.sender);
     });
+  }
+
+  function injectChatWidget() {
+    if (document.querySelector(".ai-chat-widget")) {
+      return;
+    }
+
+    const widget = document.createElement("div");
+    widget.className = "ai-chat-widget";
+    widget.innerHTML = `
+      <button type="button" class="ai-chat-toggle">Chat hỗ trợ</button>
+      <div class="ai-chat-window hidden">
+        <div class="ai-chat-header">
+          <span>Trợ lý mua sắm</span>
+          <button type="button" class="ai-chat-close">&times;</button>
+        </div>
+        <div class="ai-chat-messages"></div>
+        <form class="ai-chat-form">
+          <input type="text" placeholder="Bạn cần tìm gì..." />
+          <button type="submit"><i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+    `;
+
+    document.body.appendChild(widget);
   }
 
   function toggleAIWindow() {
